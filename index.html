@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WISE SHOP — Discover. Compare. Shop.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <div class="logo">
+        WISE <span>SHOP</span>
+    </div>
+
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#discover">Discover</a>
+
+        <a href="#categories">Categories</a>
+
+        <a href="#about">About</a>
+
+    </nav>
+
+
+    <button class="mobile-menu">
+        ☰
+    </button>
+
+</header>
+
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            DISCOVER • COMPARE • SHOP
+        </p>
+
+
+        <h1>
+            Find things<br>
+            <span>worth loving.</span>
+        </h1>
+
+
+        <p class="hero-description">
+
+            Discover beautiful products,
+            compare prices and find the
+            best places to buy them.
+
+        </p>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <span class="search-icon">
+                ⌕
+            </span>
+
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for something..."
+            >
+
+
+            <button
+                onclick="searchProducts()">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- CATEGORIES -->
+
+<section
+    class="categories"
+    id="categories">
+
+
+    <p class="eyebrow">
+        EXPLORE
+    </p>
+
+
+    <h2>
+        Find your aesthetic
+    </h2>
+
+
+    <div class="category-buttons">
+
+        <button
+            onclick="filterProducts('all')">
+
+            All
+
+        </button>
+
+
+        <button
+            onclick="filterProducts('vintage')">
+
+            🕰 Vintage
+
+        </button>
+
+
+        <button
+            onclick="filterProducts('room')">
+
+            🏠 Room
+
+        </button>
+
+
+        <button
+            onclick="filterProducts('study')">
+
+            📚 Study
+
+        </button>
+
+
+        <button
+            onclick="filterProducts('fashion')">
+
+            👗 Fashion
+
+        </button>
+
+
+        <button
+            onclick="filterProducts('gadgets')">
+
+            📷 Gadgets
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- PRODUCTS -->
+<!-- SHOP THE LOOK -->
+
+<section class="looks-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                CURATED COLLECTIONS
+            </p>
+
+            <h2>
+                Shop the look
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="looks-grid">
+
+
+        <div
+            class="look-card"
+            onclick="showLook('vintage-bedroom')">
+
+            <div class="look-image vintage-look">
+
+                <span>
+                    🕰️
+                </span>
+
+            </div>
+
+            <div class="look-info">
+
+                <h3>
+                    Vintage Bedroom
+                </h3>
+
+                <p>
+                    Old-school charm & cozy details
+                </p>
+
+                <span>
+                    Explore →
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="look-card"
+            onclick="showLook('blue-study')">
+
+            <div class="look-image blue-look">
+
+                <span>
+                    📚
+                </span>
+
+            </div>
+
+            <div class="look-info">
+
+                <h3>
+                    Baby Blue Study
+                </h3>
+
+                <p>
+                    Calm, clean & productive
+                </p>
+
+                <span>
+                    Explore →
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="look-card"
+            onclick="showLook('minimal-room')">
+
+            <div class="look-image minimal-look">
+
+                <span>
+                    🪴
+                </span>
+
+            </div>
+
+            <div class="look-info">
+
+                <h3>
+                    Minimal Room
+                </h3>
+
+                <p>
+                    Simple, neutral & peaceful
+                </p>
+
+                <span>
+                    Explore →
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="look-card"
+            onclick="showLook('cozy-corner')">
+
+            <div class="look-image cozy-look">
+
+                <span>
+                    🕯️
+                </span>
+
+            </div>
+
+            <div class="look-info">
+
+                <h3>
+                    Cozy Corner
+                </h3>
+
+                <p>
+                    Warm lighting & soft vibes
+                </p>
+
+                <span>
+                    Explore →
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+<section
+    class="products-section"
+    id="discover">
+
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                CURATED FOR YOU
+            </p>
+
+            <h2>
+                Today's finds
+            </h2>
+
+        </div>
+
+
+        <span id="resultCount">
+            0 finds
+        </span>
+
+    </div>
+
+
+
+    <!-- PRODUCTS WILL APPEAR HERE -->
+
+    <div
+        class="product-grid"
+        id="productGrid">
+
+    </div>
+
+
+</section>
+
+
+
+<!-- FEATURE -->
+
+<section class="feature">
+
+    <div>
+
+        <p class="eyebrow">
+            THE IDEA
+        </p>
+
+
+        <h2>
+
+            Pinterest inspiration.<br>
+            Smarter shopping.
+
+        </h2>
+
+
+        <p>
+
+            See something you love?
+            WISE SHOP helps you discover
+            similar products and compare
+            where you can buy them.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ABOUT -->
+
+<section
+    class="about"
+    id="about">
+
+
+    <h2>
+        WISE SHOP
+    </h2>
+
+
+    <p>
+
+        A curated place to discover
+        beautiful things and find
+        smarter ways to shop.
+
+    </p>
+
+
+    <p class="disclaimer">
+
+        Some links on WISE SHOP may be
+        affiliate links. We may earn a
+        commission when you purchase
+        through them.
+
+    </p>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 WISE SHOP
+    </p>
+
+</footer>
+
+
+<!-- PRODUCT POPUP -->
+
+<div
+    class="product-modal"
+    id="productModal">
+
+    <div class="modal-content">
+
+        <button
+            class="close-modal"
+            onclick="closeProduct()">
+
+            ×
+
+        </button>
+
+
+        <img
+            id="modalImage"
+            src=""
+            alt="Product">
+
+
+        <div class="modal-info">
+
+            <p class="eyebrow">
+                WISE SHOP FIND
+            </p>
+
+
+            <h2 id="modalTitle">
+                Product
+            </h2>
+
+
+            <p id="modalDescription">
+                Description
+            </p>
+
+
+            <div
+                class="modal-price"
+                id="modalPrice">
+
+                ₹0
+
+            </div>
+
+
+            <p class="shop-title">
+                Find it at
+            </p>
+
+
+            <div class="modal-shops">
+
+                <a
+                    href="#"
+                    onclick="alert('Amazon affiliate link will be added later.')">
+
+                    Amazon ↗
+
+                </a>
+
+
+                <a
+                    href="#"
+                    onclick="alert('Flipkart affiliate link will be added later.')">
+
+                    Flipkart ↗
+
+                </a>
+
+
+                <a
+                    href="#"
+                    onclick="alert('Meesho affiliate link will be added later.')">
+
+                    Meesho ↗
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="script.js"></script>
+
+</body>
+
+</html>
